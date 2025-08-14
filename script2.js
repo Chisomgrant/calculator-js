@@ -1,86 +1,79 @@
-const display = document.getElementById("display");
-const clearButton = document.getElementById("clear");
-const backspaceButton = document.getElementById("backspace");
-const equalsButton = document.getElementById("equals");
-const numberButtons = document.querySelectorAll(
-	"#zero, #one, #two, #three, #four, #five, #six, #seven, #eight, #nine"
-);
-const operatorButtons = document.querySelectorAll("#add, #subtract, #multiply, #divide");
-const decimalButton = document.getElementById("decimal");
+const display = $("#display");
+const clearButton = $("#clear");
+const backspaceButton = $("#backspace");
+const equalsButton = $("#equals");
+const numberButtons = $("#zero, #one, #two, #three, #four, #five, #six, #seven, #eight, #nine");
+const operatorButtons = $("#add, #subtract, #multiply, #divide");
+const decimalButton = $("#decimal");
 
 let currentNumber = "";
 let previousNumber = "";
 let currentOperator = null;
 
-numberButtons.forEach((btn) => {
-	btn.addEventListener("click", () => {
-		const number = btn.textContent;
-		currentNumber += number;
-		display.value = currentNumber;
-	});
+numberButtons.on("click", function () {
+    const number = $(this).text();
+    currentNumber += number;
+    display.val(currentNumber);
 });
 
-operatorButtons.forEach((btn) => {
-	btn.addEventListener("click", () => {
-		if (currentNumber === "") return;
-		if (previousNumber !== "") {
-			calculate();
-		}
-		currentOperator = btn.textContent;
-		previousNumber = currentNumber;
-		currentNumber = "";
-	});
+operatorButtons.on("click", function () {
+    if (currentNumber === "") return;
+    if (previousNumber !== "") {
+        calculate();
+    }
+    currentOperator = $(this).text();
+    previousNumber = currentNumber;
+    currentNumber = "";
 });
 
-equalsButton.addEventListener("click", () => {
-	if (currentNumber === "" || previousNumber === "") return;
-	calculate();
-	previousNumber = "";
-	currentOperator = null;
+equalsButton.on("click", function () {
+    if (currentNumber === "" || previousNumber === "") return;
+    calculate();
+    previousNumber = "";
+    currentOperator = null;
 });
 
-clearButton.addEventListener("click", () => {
-	currentNumber = "";
-	previousNumber = "";
-	currentOperator = null;
-	display.value = "";
+clearButton.on("click", function () {
+    currentNumber = "";
+    previousNumber = "";
+    currentOperator = null;
+    display.val("");
 });
 
-backspaceButton.addEventListener("click", () => {
-	currentNumber = currentNumber.slice(0, -1);
-	display.value = currentNumber;
+backspaceButton.on("click", function () {
+    currentNumber = currentNumber.slice(0, -1);
+    display.val(currentNumber);
 });
 
-decimalButton.addEventListener("click", () => {
-	if (!currentNumber.includes(".")) {
-		currentNumber += ".";
-		display.value = currentNumber;
-	}
+decimalButton.on("click", function () {
+    if (!currentNumber.includes(".")) {
+        currentNumber += ".";
+        display.val(currentNumber);
+    }
 });
 
 function calculate() {
-	const num1 = parseFloat(previousNumber);
-	const num2 = parseFloat(currentNumber);
-	let result;
+    const num1 = parseFloat(previousNumber);
+    const num2 = parseFloat(currentNumber);
+    let result;
 
-	switch (currentOperator) {
-		case "+":
-			result = num1 + num2;
-			break;
-		case "-":
-			result = num1 - num2;
-			break;
-		case "*":
-			result = num1 * num2;
-			break;
-		case "/":
-			result = num1 / num2;
-			break;
-		default:
-			return;
-	}
+    switch (currentOperator) {
+        case "+":
+            result = num1 + num2;
+            break;
+        case "-":
+            result = num1 - num2;
+            break;
+        case "*":
+            result = num1 * num2;
+            break;
+        case "/":
+            result = num1 / num2;
+            break;
+        default:
+            return;
+    }
 
-
-	display.value = result;
-	currentNumber = result.toString();
+    display.val(result);
+    currentNumber = result.toString();
 }
